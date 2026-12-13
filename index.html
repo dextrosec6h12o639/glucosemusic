@@ -31,8 +31,61 @@ body.mv-active #stage,#stage{background:rgba(15,23,28,var(--lane-opacity,.25));b
  #stage{grid-row:2;grid-column:1/-1;width:min(100%,560px);justify-self:center;align-self:stretch;min-height:0;border-inline:1px solid #ffffff60} #overlay{padding:10px} #overlay .btn{min-height:48px;font-size:16px} #keys{display:none} footer{min-height:24px;padding:4px 8px;gap:5px;font-size:9px;letter-spacing:0;white-space:nowrap} footer>.tag{display:none} #mvState{font-size:9px} .mobilehint{display:inline}.mobile-only{display:inline-block}
  dialog,#library{width:min(94vw,560px);max-width:94vw;max-height:88vh;max-height:88dvh;padding:16px;margin:auto;overscroll-behavior:contain;overflow:auto} dialog button{min-height:42px;font-size:13px} dialog input:not([type=range]):not([type=checkbox]),dialog select{font-size:16px!important;max-width:100%;min-width:0} dialog input[type=email],dialog input[type=password]{width:100%;padding:10px;border:1px solid #c8d3d0;border-radius:5px} .libgrid{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:12px}.liblist{max-height:25vh}.libdetail{gap:8px}.coverlarge{width:85px;height:85px}.libtop{gap:5px}.libtop h2{font-size:18px} .libtop .controls{gap:4px} .libtop .btn{padding:6px 8px} #cloudTracks>div{padding:8px 0;border-bottom:1px solid #ccd8d4;overflow-wrap:anywhere} #cloudTracks .btn{margin:5px 5px 0 0} 
 }
-@media (orientation:landscape) and (max-height:600px) and (pointer:coarse){
- .shell{grid-template-rows:auto minmax(0,1fr) auto} header{min-height:38px} header .btn{min-height:34px} #main{grid-template-columns:minmax(86px,1fr) minmax(0,58%) minmax(86px,1fr);grid-template-rows:minmax(0,1fr)} #main>.side:first-child{grid-column:1;grid-row:1;justify-content:center} #stage{grid-column:2;grid-row:1;width:100%} #main>.side.right{grid-column:3;grid-row:1;align-items:flex-start} #main>.side{background:#f4f5f1b0} body.mv-active #main>.side{background:#172323a0} footer{min-height:20px} 
+/* Tablet landscape: PC와 동일한 중앙 노트 영역 비율 */
+@media (orientation:landscape) and (pointer:coarse) and (min-width:761px) {
+
+  .shell {
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  header {
+    min-height: 38px;
+  }
+
+  header .btn {
+    min-height: 34px;
+  }
+
+  #main {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 280px) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 22px;
+    padding: 0 26px;
+  }
+
+  #main > .side:first-child {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  #stage {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: 280px;
+    min-width: 220px;
+    justify-self: center;
+  }
+
+  #main > .side.right {
+    grid-column: 3;
+    grid-row: 1;
+    align-items: flex-start;
+  }
+
+  #main > .side {
+    background: #f4f5f1b0;
+  }
+
+  body.mv-active #main > .side {
+    background: #172323a0;
+  }
+
+  footer {
+    min-height: 20px;
+  }
 }
 
 /* v0.13 music selection — mint, lilac and angled rhythm-game UI */
