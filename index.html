@@ -222,7 +222,7 @@ function beginReady(restart=false,cover=null,showIntro=false){
  if(mode==='paused'&&!restart){start();return}
  const token=++startToken;audio.pause();stopMV();prepareHitAudio();clearInputs();hideTrackIntro();
  audio.currentTime=0;resetMV();reset();mode='countdown';$('play').textContent='준비 중…';
- const lead=showIntro?1050:0,seconds=readySeconds;
+ const lead=showIntro?3000:0,seconds=readySeconds;
  showOverlay(String(seconds),'GET READY · '+(touchDevice?'터치 레인 준비':keys.toUpperCase().split('').join('  ')),'PLAY');$('overlay').classList.add('counting');$('overlayPlay').disabled=true;
  if(showIntro){const panel=$('trackIntro');$('introName').textContent=title;$('introArtist').textContent=artist;if(cover){introURL=URL.createObjectURL(cover);$('introCover').src=introURL;$('introCover').hidden=false}panel.hidden=false;void panel.offsetWidth;panel.classList.add('visible');introTimer=setTimeout(()=>{if(token===startToken){panel.classList.remove('visible');introTimer=setTimeout(hideTrackIntro,340)}},Math.max(0,lead-350))}
  const begin=performance.now()+lead,end=begin+seconds*1000;
