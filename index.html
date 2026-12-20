@@ -1,6 +1,6 @@
 
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>pale / 4K v0.29 — Cloud Manager</title><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>pale / 4K v0.30 — 1:1 PvP</title><style>
 *{box-sizing:border-box} :root{--ink:#26394d;--muted:#536b83;--accent:#8ebce0} body{margin:0;font-family:system-ui,'Malgun Gothic',sans-serif;color:var(--ink);background:#e8f3fc;overflow:hidden} button,input{font:inherit} button{cursor:pointer} button:focus-visible{outline:2px solid #426487;outline-offset:3px} #bg{position:fixed;inset:0;background:radial-gradient(ellipse at 23% 32%,#e8ecf1 0,transparent 40%),radial-gradient(ellipse at 78% 75%,#c3d0dd 0,transparent 44%),#e8f3fc;background-size:cover;background-position:center;z-index:-2} #bg:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,#e4edf633,transparent,#ebeff322);pointer-events:none} .shell{height:100dvh;display:grid;grid-template-rows:54px 1fr 38px;min-height:300px} header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-size:11px;letter-spacing:.12em;border-bottom:1px solid #ffffff80;background:#fff5;backdrop-filter:blur(8px)} footer{border:0;border-top:1px solid #ffffff80;color:#495664} .brand{font-size:17px;letter-spacing:.24em;font-weight:650} .tag{font-size:10px;letter-spacing:.18em;color:var(--muted)} #main{position:relative;min-height:0;display:grid;grid-template-columns:1fr minmax(220px,280px) 1fr;gap:22px;align-items:center;padding:0 26px} #stage{align-self:stretch;position:relative;min-height:0;border-inline:2px solid #fff;box-shadow:0 0 32px #26313d14;background:#29354270} canvas{display:block;width:100%;height:100%} .side{display:flex;flex-direction:column;gap:12px;max-width:280px;justify-self:center;width:100%} .side.right{align-items:flex-start;max-width:220px} .small{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase} h1{font-size:clamp(20px,3vw,34px);font-weight:450;margin:0;letter-spacing:-.04em;overflow-wrap:anywhere} .score{font-size:34px;font-variant-numeric:tabular-nums;letter-spacing:-.04em;line-height:1} .rank{display:inline-block;background:#477eac;color:white;border-radius:20px;padding:4px 14px;font-size:14px;letter-spacing:.1em} .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;font-size:12px} .stats b{display:block;font-size:18px;font-weight:500;font-variant-numeric:tabular-nums} .line{width:100%;height:1px;background:#ffffff99} .progress{height:3px;background:#fff9;width:100%;border-radius:3px;overflow:hidden} #progress{height:100%;width:0;background:#487eab} .controls{display:flex;gap:8px;flex-wrap:wrap} .judgment-modes{display:flex;gap:7px;width:100%}.judgment-modes .btn{flex:1;min-width:0}.judgment-modes .btn.active{background:#396b99;color:#fff;border-color:#396b99;box-shadow:0 2px 0 #293848} .btn{border:1px solid #fff9;background:#fff6;color:var(--ink);border-radius:6px;padding:8px 12px;font-size:12px;transition:.15s} .btn:hover{background:#fffc} .btn.primary{background:#396b99;color:white;border-color:#396b99} .btn:disabled{opacity:.45;cursor:default} #overlay{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#25313d80;color:white;z-index:2;padding:16px;backdrop-filter:blur(3px)} #overlay[hidden]{display:none} #overlay h2{font-size:24px;font-weight:450;margin:0 0 10px} #overlay p{font-size:12px;line-height:1.7;margin:0 0 18px;color:#f0f3f7} #overlay .btn{background:#fff;color:#313f4e;min-width:120px;margin:4px} dialog{border:1px solid #fff;border-radius:12px;padding:24px;background:#ffffff;color:var(--ink);width:min(420px,92vw);box-shadow:0 20px 80px #303d4b35} dialog::backdrop{background:#25313d66;backdrop-filter:blur(4px)} dialog h2{margin:0 0 18px;font-weight:500;font-size:20px} .setting{display:grid;gap:8px;margin:16px 0;font-size:13px} input[type=file]{font-size:12px;width:100%} input[type=range]{accent-color:#487eab;width:100%} select{font:inherit;padding:7px;border:1px solid #c6ced5;border-radius:5px;background:white;color:var(--ink)} #status{font-size:12px;line-height:1.5;color:#495664;min-height:18px} #keys{display:flex;justify-content:center;gap:4px;font-size:11px} kbd{font:inherit;border:1px solid #fff9;background:#fff4;border-radius:4px;padding:3px 7px;min-width:20px;text-align:center} @media(max-width:690px){#main{grid-template-columns:1fr minmax(170px,48vw) 1fr;gap:8px;padding:0 8px}.side{gap:8px}.score{font-size:20px}.small,.tag{font-size:9px}.stats{grid-template-columns:1fr;font-size:10px;gap:4px}.stats b{font-size:13px}.btn{font-size:10px;padding:6px}.side .line{display:none}header,footer{padding:0 10px}footer .tag{display:none} h1{font-size:17px}.rank{font-size:11px;padding:3px 9px}}
 
 #bgVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#101317;filter:brightness(.35);pointer-events:none} #bgVideo[hidden]{display:none} body.mv-active{--ink:#f1f4f7;--muted:#d2d8de} body.mv-active header,body.mv-active footer{background:#11161cd9;color:#e5eaef;border-color:#ffffff20} body.mv-active .side{ text-shadow:0 1px 6px #000 } body.mv-active .btn{background:#181f27b0;color:#f4f7fa;border-color:#ffffff60} body.mv-active .btn.primary{background:#34475b} body.mv-active dialog{--ink:#26394d;--muted:#536b83;color:var(--ink)} body.mv-active dialog .btn{background:#fff;color:#26394d;border-color:#c4ccd4} body.mv-active dialog .btn.primary{background:#396b99;color:white} dialog{max-height:90dvh;overflow:auto} .hint{font-size:11px;line-height:1.5;color:#536b83} #videoStatus{overflow-wrap:anywhere} 
@@ -134,7 +134,20 @@ body.mv-active{--ink:#f5f7fa;--muted:#d1d7de}body.mv-active header,body.mv-activ
 .rank,#progress,.side .line{transition:background-color 1.6s}#progress{transition:background-color 1.6s}
 
 #cloudDialog .libeditform{display:grid;gap:10px;margin:12px 0}#cloudDialog .libeditform label{display:grid;gap:4px;font-size:12px}#cloudDialog .libeditform input{width:100%;min-width:0}#cloudDialog .cloudsetup{margin-bottom:10px}#cloudDialog [hidden]{display:none!important}
-</style></head><body><div id="bg"><video id="bgVideo" muted playsinline preload="metadata" hidden></video><div id="mvDim" hidden></div></div><div class="shell"><header><div class="brand">pale<span style="color:#699bc2"> / </span><span style="font-size:11px">4K</span></div><div class="tag">RHYTHM / PLAYGROUND</div><div class="controls"><button class="btn primary" id="openLibrary">선곡 / LIBRARY</button><button class="btn" id="openSettings">설정 · 가져오기</button></div></header><main id="main"><section class="side"><div class="small">now playing / 01</div><h1 id="songTitle">Pale morning</h1><div class="tag" id="artist">Original demo · 120 BPM</div><div class="progress"><div id="progress"></div></div><div class="tag" id="time">0:00 / 0:34</div><div class="line"></div><div class="controls"><button class="btn primary" id="play">시작</button><button class="btn" id="restart">다시</button></div><div class="tag">ESC · PAUSE</div></section><section id="stage"><canvas id="canvas" aria-label="4키 리듬게임 플레이 레인"></canvas><div id="overlay"><h2 id="overlayTitle">ready?</h2><p id="overlayText">노트가 판정선에 닿으면<br>키를 눌러 주세요.</p><div><button class="btn" id="overlayPlay">PLAY</button></div></div></section><section class="side right"><div class="small">accuracy</div><div class="rank" id="rank">—</div><div class="score" id="accuracy">100.00%</div><div class="line"></div><div class="small">score</div><div class="score" id="score" style="font-size:clamp(16px,3vw,29px)">000000</div><div class="stats"><div>PERFECT<b id="perfect">0</b></div><div>GREAT<b id="great">0</b></div><div>GOOD<b id="good">0</b></div><div>BAD<b id="bad">0</b></div><div>MISS<b id="miss">0</b></div><div>MAX COMBO<b id="maxcombo">0</b></div></div></section></main><footer><span>v0.29 · CLOUD MANAGER · MOBILE</span><div id="keys"></div><span id="fps">— FPS</span><span id="mvState">MV —</span><span class="tag">4 LANES / KEYBOARD + TOUCH</span></footer></div>
+
+/* PALE PvP */
+#pvpDialog{width:min(94vw,520px);max-width:94vw;border:1px solid #d5e2ef;border-radius:16px}
+#pvpDialog h2{margin:0 0 8px;font-size:23px}
+.pvp-box{background:#f2f7fc;border:1px solid #dbe6f0;border-radius:11px;padding:13px;margin:12px 0}
+.pvp-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pvp-row input{min-width:0;flex:1;padding:10px;border:1px solid #c6d4e2;border-radius:7px}
+.pvp-code{font-size:25px;font-weight:800;letter-spacing:.22em;color:#356b9e}
+.pvp-player{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #dce5ed;font-size:13px}
+.pvp-player:last-child{border:0}
+#pvpStatus{font-size:12px;line-height:1.6;color:#526b83;min-height:20px;white-space:pre-wrap}
+.pvp-live{font-variant-numeric:tabular-nums;font-weight:750;color:#315f8c}
+#pvpOpen{border-color:#9bbbd8;color:#315f8c;font-weight:750}
+</style></head><body><div id="bg"><video id="bgVideo" muted playsinline preload="metadata" hidden></video><div id="mvDim" hidden></div></div><div class="shell"><header><div class="brand">pale<span style="color:#699bc2"> / </span><span style="font-size:11px">4K</span></div><div class="tag">RHYTHM / PLAYGROUND</div><div class="controls"><button class="btn" id="pvpOpen">1:1 대전</button><button class="btn primary" id="openLibrary">선곡 / LIBRARY</button><button class="btn" id="openSettings">설정 · 가져오기</button></div></header><main id="main"><section class="side"><div class="small">now playing / 01</div><h1 id="songTitle">Pale morning</h1><div class="tag" id="artist">Original demo · 120 BPM</div><div class="progress"><div id="progress"></div></div><div class="tag" id="time">0:00 / 0:34</div><div class="line"></div><div class="controls"><button class="btn primary" id="play">시작</button><button class="btn" id="restart">다시</button></div><div class="tag">ESC · PAUSE</div></section><section id="stage"><canvas id="canvas" aria-label="4키 리듬게임 플레이 레인"></canvas><div id="overlay"><h2 id="overlayTitle">ready?</h2><p id="overlayText">노트가 판정선에 닿으면<br>키를 눌러 주세요.</p><div><button class="btn" id="overlayPlay">PLAY</button></div></div></section><section class="side right"><div class="small">accuracy</div><div class="rank" id="rank">—</div><div class="score" id="accuracy">100.00%</div><div class="line"></div><div class="small">score</div><div class="score" id="score" style="font-size:clamp(16px,3vw,29px)">000000</div><div class="stats"><div>PERFECT<b id="perfect">0</b></div><div>GREAT<b id="great">0</b></div><div>GOOD<b id="good">0</b></div><div>BAD<b id="bad">0</b></div><div>MISS<b id="miss">0</b></div><div>MAX COMBO<b id="maxcombo">0</b></div></div></section></main><footer><span>v0.30 · 1:1 PvP · CLOUD MANAGER</span><div id="keys"></div><span id="fps">— FPS</span><span id="mvState">MV —</span><span class="tag">4 LANES / KEYBOARD + TOUCH</span></footer></div>
 <div id="trackIntro" hidden aria-hidden="true"><div id="introLabel">NOW PLAYING</div><img id="introCover" alt="" hidden><div id="introName"></div><div id="introArtist"></div></div><dialog id="settings"><h2>Play settings</h2><p class="hint">자동 테마 · 흰색 기본 화면, 재킷 색상과 MV 대표색을 포인트에 반영합니다. 판정선과 노트는 기존 색상을 유지합니다.</p><label class="setting">손 준비 시간 <span id="readyLabel">3초</span><input id="readySeconds" type="range" min="1" max="5" step="1" value="3"><span class="hint">곡 소개 후 카운트다운이 끝나면 음악이 시작됩니다.</span></label><label class="setting">노트 속도 <span id="speedLabel">1.0×</span><input id="speed" type="range" min="0.5" max="2.5" step="0.1" value="1"></label><label class="setting">키 배치<select id="keyset"><option value="dfjk">D F J K</option><option value="zx./">Z X . /</option><option value="askl">A S K L</option></select></label><div class="setting">판정 모드 <span class="hint">이지는 넉넉하게, 하드는 엄격하게 판정합니다.</span><div class="judgment-modes"><button type="button" class="btn" data-judgment="easy">이지</button><button type="button" class="btn active" data-judgment="normal">기본</button><button type="button" class="btn" data-judgment="hard">하드</button></div><span class="hint" id="judgmentModeLabel">현재 모드: 기본</span></div><label class="setting">판정 보정 (ms) <span id="offsetLabel">0</span><input id="offset" type="range" min="-200" max="200" step="5" value="0"></label><label class="setting">그래픽 품질<select id="quality"><option value="fast" selected>FAST · 저사양 / 기본</option><option value="balanced">BALANCED · 부드러운 효과</option><option value="high">HIGH · 고해상도</option></select><span class="hint">채보와 판정은 동일합니다. FAST는 렌더링 비용과 파티클을 줄입니다.</span></label><fieldset class="setting" style="border:1px solid #c7dced;border-radius:8px;padding:12px"><legend>기믹 엔진 v0.29</legend><p class="hint" style="margin:0" role="note">광과민성 및 움직임 민감 주의: 움직이는 노트, 색상 변화, 잔상 효과가 포함됩니다. 불편하면 즉시 일시정지하고 연출을 끄세요. 빠른 점멸·섬광은 사용하지 않습니다.</p><label>시각 연출 <select id="gimmickMode"><option value="normal">일반 · 부드러운 색상과 모션</option><option value="gentle">편안함 · 색상과 정적 아트만</option><option value="off">OFF · 모든 시각 기믹 해제</option></select></label><div class="hint">메모리·역방향·프리즘 기믹은 지원 종료: 기존 채보에 들어 있어도 정상 방향으로 모든 노트를 표시합니다.</div><details><summary>채보 작성 규격</summary><pre style="white-space:pre-wrap;font-size:11px">//PALE_GIMMICK,초,종류,지속시간,값
 //PALE_GIMMICK,5,ART,8,1
 //PALE_GIMMICK,15,AURORA,6,0.8
@@ -152,6 +165,31 @@ body.mv-active{--ink:#f5f7fa;--muted:#d1d7de}body.mv-active header,body.mv-activ
 <button type="submit" class="btn primary">클라우드에 등록</button>
 <p class="hint">등록된 악곡과 파일은 로그인 없이 읽을 수 있습니다. 공개가 허용된 파일만 등록하세요.</p>
 </form></details><label class="setting">로컬 곡 클라우드에 복사<select id="cloudLocal"></select></label><button id="cloudUpload" class="btn primary">선택한 곡 업로드</button><button id="cloudRefresh" class="btn">새로고침</button><div class="setting" id="cloudTracks"></div><details class="cloudsetup"><summary>v0.29 클라우드 권한 설정 (최초 1회)</summary><p class="hint">먼저 Supabase Authentication에서 관리자 계정을 만든 후 아래 SQL을 실행하세요. 기존 곡은 이동하지 않습니다. 등록된 파일의 읽기는 공개되니 공유 권한이 있는 데이터만 사용하세요.</p><textarea id="cloudSQL" readonly rows="6" aria-label="권한 설정 SQL"></textarea><button type="button" class="btn" id="copyCloudSQL">SQL 복사</button> <a href="https://supabase.com/dashboard/project/gwubuvtcrireuvpdlymw/sql/new" target="_blank" rel="noopener noreferrer">SQL Editor 열기</a></details><button class="btn" id="cloudLogout">관리자 잠금</button></div><p id="cloudStatus" role="status" class="hint"></p><button id="cloudClose" class="btn">선곡으로 돌아가기</button></dialog>
+
+<dialog id="pvpDialog">
+  <h2>1:1 PLAYER BATTLE</h2>
+  <p class="hint">친구와 같은 곡·같은 난이도를 플레이해 점수와 정확도를 겨뤄 보세요.</p>
+  <div class="pvp-box">
+    <label class="setting">플레이어 이름<input id="pvpNick" maxlength="16" placeholder="PLAYER 1"></label>
+    <div class="pvp-row">
+      <button class="btn primary" id="pvpCreate">방 만들기</button>
+      <input id="pvpRoomInput" maxlength="6" placeholder="방 코드 6자리" aria-label="방 코드">
+      <button class="btn" id="pvpJoin">참가</button>
+    </div>
+  </div>
+  <div class="pvp-box" id="pvpRoomBox" hidden>
+    <div class="small">ROOM CODE</div>
+    <div class="pvp-row"><span class="pvp-code" id="pvpRoomCode">------</span><button class="btn" id="pvpCopy">코드 복사</button></div>
+    <div class="pvp-player"><span id="pvpMeName">나</span><span id="pvpMeState">연결됨</span></div>
+    <div class="pvp-player"><span id="pvpPeerName">상대방</span><span id="pvpPeerState">대기 중…</span></div>
+    <p class="hint">두 플레이어 모두 같은 곡과 난이도를 선곡한 뒤 준비 버튼을 누르세요.</p>
+    <div class="pvp-row"><button class="btn primary" id="pvpReady">준비 완료</button><button class="btn" id="pvpLeave">방 나가기</button></div>
+    <div id="pvpLiveScore" class="hint"></div>
+  </div>
+  <div id="pvpStatus" role="status">온라인 1:1 대전은 같은 곡과 채보를 각자 보유해야 합니다.</div>
+  <div class="controls" style="justify-content:flex-end"><button class="btn" id="pvpClose">닫기</button></div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 'use strict';// pale / 4K v0.29 - smooth visual gimmick playback engine
@@ -604,5 +642,128 @@ $('cloudUpload').onclick=()=>cloudTask(()=>cloudUpload());$('cloudRefresh').oncl
 try{const p=JSON.parse(localStorage.getItem('pale-v08-options')||'{}');for(const id of ['laneOpacity','hitVolume','skin']){if(p[id]!==undefined){const el=$(id);el.value=p[id];if(el.value)el.dispatchEvent(new Event(id==='skin'?'change':'input'));}}}catch{}for(const id of ['laneOpacity','hitVolume','skin'])$(id).addEventListener('change',()=>{try{localStorage.setItem('pale-v08-options',JSON.stringify(Object.fromEntries(['laneOpacity','hitVolume','skin'].map(k=>[k,$(k).value]))))}catch{}});
 
 loadDemo();if(touchDevice){$('overlayText').textContent='노트가 판정선에 닿으면 해당 레인을 터치하세요. · 광과민성/움직임 민감 주의: 설정에서 연출을 끌 수 있습니다.';}updateKeys();resize();requestAnimationFrame(draw);$('openLibrary').click();
+
+// ===== PALE / 4K v0.30 · 1:1 PvP (Supabase Realtime Broadcast) =====
+const pvp = {
+  channel:null, room:'', host:false, connected:false, peer:null,
+  ready:false, peerReady:false, started:false, localResult:null, peerResult:null,
+  lastSend:0, nick:'', chartKey:''
+};
+const pvpEl=id=>document.getElementById(id);
+function pvpStatus(s){pvpEl('pvpStatus').textContent=s}
+function pvpChartKey(){
+  const sample=base.slice(0,12).map(n=>[Math.round(n.t*1000),n.l,n.end?Math.round(n.end*1000):0].join(':')).join('|');
+  const tail=base.slice(-6).map(n=>[Math.round(n.t*1000),n.l].join(':')).join('|');
+  return [title,artist,base.length,sample,tail].join('~');
+}
+function pvpRoomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
+function pvpSend(event,payload){if(!pvp.channel||!pvp.connected)return Promise.resolve();return pvp.channel.send({type:'broadcast',event,payload:{...payload,from:pvp.nick,room:pvp.room,at:Date.now()}})}
+function pvpUpdateUI(){
+  pvpEl('pvpRoomBox').hidden=!pvp.room;
+  pvpEl('pvpRoomCode').textContent=pvp.room||'------';
+  pvpEl('pvpMeName').textContent=pvp.nick||'나';
+  pvpEl('pvpMeState').textContent=pvp.ready?'준비 완료':'연결됨';
+  pvpEl('pvpPeerName').textContent=pvp.peer?.nick||'상대방';
+  pvpEl('pvpPeerState').textContent=pvp.peer?(pvp.peerReady?'준비 완료':'연결됨'):'대기 중…';
+  pvpEl('pvpReady').disabled=!pvp.connected||!pvp.peer||pvp.started;
+  pvpEl('pvpReady').textContent=pvp.ready?'준비 취소':'준비 완료';
+}
+function pvpResetMatch(){pvp.ready=false;pvp.peerReady=false;pvp.started=false;pvp.localResult=null;pvp.peerResult=null;pvp.lastSend=0;pvp.chartKey=pvpChartKey();pvpUpdateUI()}
+function pvpReceive(event,payload){
+  if(!payload||payload.room!==pvp.room||payload.from===pvp.nick)return;
+  if(event==='hello'){
+    pvp.peer={nick:payload.from,chart:payload.chart||''};
+    pvpStatus((pvp.peer.nick||'상대')+' 참가! 두 플레이어가 같은 곡과 난이도를 선택했는지 확인하세요.');
+    pvpSend('hello',{chart:pvpChartKey()});pvpUpdateUI();
+  }else if(event==='ready'){
+    if(pvp.peer)pvp.peer.chart=payload.chart||pvp.peer.chart;
+    pvp.peerReady=!!payload.ready;
+    if(payload.chart!==pvpChartKey())pvpStatus('⚠ 상대방의 채보가 달라요. 같은 곡·난이도를 선택해야 대전할 수 있습니다.');
+    else pvpStatus((payload.from||'상대')+' 준비 상태: '+(pvp.peerReady?'준비 완료':'준비 취소'));
+    pvpUpdateUI();pvpMaybeStart();
+  }else if(event==='start'){
+    if(payload.chart!==pvpChartKey()){pvpStatus('채보가 일치하지 않아 대전을 시작할 수 없습니다.');return}
+    if(!pvp.started){pvp.started=true;pvpStatus('대전 시작!');beginReady(false,null,false)}
+  }else if(event==='score'){
+    pvp.peerResult={score:payload.score||0,accuracy:payload.accuracy||'100.00%',combo:payload.combo||0,counts:payload.counts||{}};
+    pvpEl('pvpLiveScore').textContent='상대 점수 '+Number(pvp.peerResult.score).toLocaleString()+' · 정확도 '+pvp.peerResult.accuracy+' · 콤보 '+pvp.peerResult.combo;
+  }else if(event==='result'){
+    pvp.peerResult=payload.result||null;pvpShowResult();
+  }else if(event==='leave'){
+    pvp.peer=null;pvp.peerReady=false;pvpStatus('상대방이 방을 나갔습니다.');pvpUpdateUI();
+  }
+}
+async function pvpConnect(room,host){
+  if(!window.supabase)throw Error('Supabase 라이브러리를 불러오지 못했습니다.');
+  await pvpDisconnect(false);
+  pvp.room=room;pvp.host=host;pvp.nick=(pvpEl('pvpNick').value.trim()||'PLAYER').slice(0,16);
+  pvpResetMatch();pvpEl('pvpRoomInput').value=room;
+  pvpStatus('방 연결 중…');
+  const channel=getSB().channel('pale-pvp-'+room,{config:{broadcast:{self:false}}});
+  pvp.channel=channel;
+  channel.on('broadcast',{event:'hello'},({payload})=>pvpReceive('hello',payload));
+  for(const ev of ['ready','start','score','result','leave'])channel.on('broadcast',{event:ev},({payload})=>pvpReceive(ev,payload));
+  channel.subscribe(status=>{
+    if(status==='SUBSCRIBED'){
+      pvp.connected=true;pvpStatus('방 연결 완료! 상대방이 들어오면 표시됩니다.');pvpSend('hello',{chart:pvpChartKey()});pvpUpdateUI();
+    }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'){
+      pvp.connected=false;pvpStatus('실시간 연결 실패. Supabase Realtime 설정과 인터넷 연결을 확인하세요.');pvpUpdateUI();
+    }
+  });
+  pvpUpdateUI();
+}
+async function pvpDisconnect(sendLeave=true){
+  if(pvp.channel){
+    if(sendLeave&&pvp.connected)try{await pvpSend('leave',{})}catch{}
+    try{await getSB().removeChannel(pvp.channel)}catch{}
+  }
+  Object.assign(pvp,{channel:null,room:'',host:false,connected:false,peer:null,ready:false,peerReady:false,started:false,localResult:null,peerResult:null});
+  pvpUpdateUI();pvpEl('pvpLiveScore').textContent='';
+}
+function pvpMaybeStart(){
+  if(pvp.host&&pvp.connected&&pvp.peer&&pvp.ready&&pvp.peerReady&&!pvp.started){
+    if(pvp.peer.chart!==pvpChartKey()){pvpStatus('상대방 채보가 다릅니다. 같은 곡과 난이도를 선택해 주세요.');return}
+    pvp.started=true;pvpSend('start',{chart:pvpChartKey()});pvpStatus('두 플레이어 준비 완료! 대전을 시작합니다.');beginReady(false,null,false);
+  }
+}
+pvpEl('pvpOpen').addEventListener('click',()=>{if(!pvpEl('pvpNick').value){try{pvpEl('pvpNick').value=localStorage.getItem('pale-pvp-nick')||''}catch{}}pvpEl('pvpDialog').showModal();pvpStatus(pvp.room?'대전 방에 연결되어 있습니다.':'방을 만들거나 친구의 코드를 입력하세요.')});
+pvpEl('pvpClose').onclick=()=>pvpEl('pvpDialog').close();
+pvpEl('pvpCreate').onclick=async()=>{try{const code=pvpRoomCode();await pvpConnect(code,true);pvpStatus('방 생성 완료! 친구에게 '+code+' 코드를 알려 주세요.')}catch(e){pvpStatus('방 생성 실패: '+e.message)}};
+pvpEl('pvpJoin').onclick=async()=>{const code=pvpEl('pvpRoomInput').value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code)){pvpStatus('6자리 방 코드를 입력해 주세요.');return}try{await pvpConnect(code,false)}catch(e){pvpStatus('참가 실패: '+e.message)}};
+pvpEl('pvpCopy').onclick=async()=>{try{await navigator.clipboard.writeText(pvp.room);pvpStatus('방 코드 복사 완료!')}catch{pvpStatus('방 코드: '+pvp.room+' (길게 눌러 복사하세요)')}};
+pvpEl('pvpLeave').onclick=async()=>{await pvpDisconnect(true);pvpStatus('방에서 나왔습니다.')};
+pvpEl('pvpReady').onclick=()=>{
+  if(!pvp.connected||!pvp.peer)return pvpStatus('상대방이 입장할 때까지 기다려 주세요.');
+  if(!base.length)return pvpStatus('먼저 선곡에서 곡과 난이도를 불러와 주세요.');
+  pvp.ready=!pvp.ready;pvp.chartKey=pvpChartKey();
+  pvpSend('ready',{ready:pvp.ready,chart:pvp.chartKey});pvpUpdateUI();
+  pvpStatus(pvp.ready?'준비 완료! 상대방을 기다리는 중…':'준비를 취소했습니다.');
+  pvpMaybeStart();
+};
+pvpEl('pvpNick').addEventListener('change',()=>{try{localStorage.setItem('pale-pvp-nick',pvpEl('pvpNick').value.trim())}catch{}});
+function pvpCurrentResult(){return {score,accuracy:$('accuracy').textContent,combo:maxCombo,counts:{...counts}}}
+function pvpSendScore(force=false){
+  if(!pvp.connected||!pvp.started||mode!=='playing')return;
+  const t=performance.now();if(!force&&t-pvp.lastSend<400)return;pvp.lastSend=t;
+  pvpSend('score',pvpCurrentResult());
+}
+function pvpShowResult(){
+  if(!pvp.localResult||!pvp.peerResult)return;
+  const a=pvp.localResult,b=pvp.peerResult;
+  const win=a.score>b.score?'WIN':a.score<b.score?'LOSE':'DRAW';
+  pvpStatus('대전 결과: '+win+'\n내 점수 '+a.score.toLocaleString()+' · 상대 점수 '+b.score.toLocaleString()+'\n내 정확도 '+a.accuracy+' · 상대 정확도 '+b.accuracy);
+}
+const _paleJudge=judge;
+judge=function(j){_paleJudge(j);pvpSendScore(false)};
+const _paleFinish=finish;
+finish=function(){_paleFinish();if(pvp.connected&&pvp.started){pvp.localResult=pvpCurrentResult();pvpSend('result',{result:pvp.localResult});pvpShowResult()}};
+const _paleStart=start;
+start=async function(restart=false){
+  const wasPlaying=mode==='playing';
+  await _paleStart(restart);
+  if(!wasPlaying&&mode==='playing'&&pvp.connected&&pvp.started)pvpSendScore(true);
+};
+window.addEventListener('beforeunload',()=>{if(pvp.channel&&pvp.connected){try{pvpSend('leave',{})}catch{}}});
+
 </script></body></html>
 
